@@ -145,8 +145,13 @@ nav.scroll{grid-auto-rows:1fr}
 <ol><li>At the bottom, tap <b class="k">≡</b> then Share (or tap <b class="k"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#0A84FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px"><path d="M8 9H6a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2"/><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/></svg></b> directly)<span>En bas, touchez ≡ puis Partager (ou directement l’icône Partager)</span></li>
 <li>Tap “Add to Home Screen”<span>Touchez « Sur l’écran d’accueil »</span></li>
 <li>Tap <b class="k">Add</b><span>Touchez « Ajouter »</span></li></ol></div>
-<script>(function(){var st=false;try{st=window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches;}catch(e){}var hid=false;try{hid=localStorage.getItem("poseHidden")==="1";}catch(e){}if(st||hid){var p=document.getElementById("pose");if(p)p.style.display="none";}})();
-function poseClose(){var p=document.getElementById("pose");if(p)p.style.display="none";try{localStorage.setItem("poseHidden","1");}catch(e){}}</script>
+<div class="pose" id="poseA" style="display:none"><button class="x" aria-label="Close" onclick="poseClose()">×</button>
+<h5>Put this page on your phone as an icon<span>Posez cette page en icône sur votre téléphone</span></h5>
+<ol><li>At the top right, tap <b class="k">⋮</b><span>En haut à droite, touchez ⋮</span></li>
+<li>Tap “Add to Home screen”<span>Touchez « Ajouter à l’écran d’accueil »</span></li>
+<li>Tap <b class="k">Add</b> or <b class="k">Install</b><span>Touchez « Ajouter » ou « Installer »</span></li></ol></div>
+<script>(function(){var ua=navigator.userAgent||"";var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);var andr=/Android/.test(ua);var st=false;try{st=window.navigator.standalone===true||window.matchMedia("(display-mode: standalone)").matches;}catch(e){}var hid=false;try{hid=localStorage.getItem("poseHidden")==="1";}catch(e){}var p=document.getElementById("pose"),a=document.getElementById("poseA");if(st||hid||!ios){if(p)p.style.display="none";}if(a){a.style.display=(andr&&!st&&!hid)?"":"none";}})();
+function poseClose(){["pose","poseA"].forEach(function(id){var p=document.getElementById(id);if(p)p.style.display="none";});try{localStorage.setItem("poseHidden","1");}catch(e){}}</script>
 <header class="hero">
  <div class="stage"><div class="band"></div></div>
  <div class="hero-in">
